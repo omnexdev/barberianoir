@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin — Barbería Noir</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#c9a227;--gold2:#e8c547;--dark:#0a0a0a;--card:#141414;--txt:#eaeaea;--muted:#8a8a8a}
+body{background:var(--dark);color:var(--txt);font-family:'Inter',sans-serif;min-height:100vh;padding:40px 6%}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:36px;flex-wrap:wrap;gap:16px}
+h1{font-family:'Bebas Neue';font-size:34px;letter-spacing:3px;color:var(--gold)}
+h1 span{color:var(--txt)}
+.btn{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;border:none;padding:12px 26px;border-radius:40px;font-weight:800;letter-spacing:1px;cursor:pointer;font-size:13px;text-transform:uppercase;transition:.3s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(201,162,39,.4)}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid rgba(201,162,39,.4)}
+.btn.ghost:hover{background:rgba(201,162,39,.1);box-shadow:none}
+
+.login{max-width:420px;margin:8vh auto;background:rgba(20,20,20,.8);backdrop-filter:blur(14px);border:1px solid rgba(201,162,39,.2);border-radius:22px;padding:40px 34px;text-align:center}
+.login h2{font-family:'Bebas Neue';font-size:26px;letter-spacing:3px;color:var(--gold);margin-bottom:6px}
+.login p{color:var(--muted);font-size:13px;margin-bottom:24px}
+.login input{width:100%;padding:14px 16px;background:#0a0a0a;border:1px solid #2a2a2a;border-radius:12px;color:var(--txt);font-size:15px;margin-bottom:14px;font-family:'Inter'}
+.login input:focus{outline:none;border-color:var(--gold)}
+.login button{width:100%;margin-top:8px}
+
+.panel{display:none}
+.panel.show{display:block}
+.card{background:rgba(20,20,20,.7);border:1px solid rgba(201,162,39,.14);border-radius:18px;padding:28px;margin-bottom:22px}
+.card h3{font-family:'Bebas Neue';font-size:20px;letter-spacing:2px;color:var(--gold);margin-bottom:18px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+label{display:block;font-size:11px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:6px;margin-top:14px}
+input,textarea,select{width:100%;padding:12px 14px;background:#0a0a0a;border:1px solid #2a2a2a;border-radius:10px;color:var(--txt);font-size:14px;font-family:'Inter';transition:.25s}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,39,.15)}
+textarea{min-height:80px;resize:vertical}
+.item{background:#0f0f0f;border:1px solid #222;border-radius:12px;padding:16px;margin-bottom:12px}
+.item .row{margin-top:0}
+.item label{margin-top:8px}
+.remove{color:#ff5c5c;cursor:pointer;font-size:12px;letter-spacing:1px;text-transform:uppercase;margin-top:8px;display:inline-block}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--gold);color:#000;padding:14px 28px;border-radius:40px;font-weight:800;font-size:13px;letter-spacing:1px;transition:.4s;z-index:999;opacity:0}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.foot-note{color:var(--muted);font-size:12px;text-align:center;margin-top:20px;letter-spacing:1px}
+</style>
+</head>
+<body>
+
+<div class="login" id="loginBox">
+  <h2>BARBERÍA NOIR</h2>
+  <p>Panel de administración</p>
+  <input id="u" placeholder="Usuario" autocomplete="username">
+  <input id="p" type="password" placeholder="Contraseña" autocomplete="current-password">
+  <button class="btn" onclick="login()">Entrar</button>
+</div>
+
+<div class="panel" id="panelBox">
+  <header>
+    <h1>Admin <span>Noir</span></h1>
+    <div>
+      <button class="btn ghost" onclick="logout()">Salir</button>
+      <button class="btn" onclick="save()">Guardar Cambios</button>
+    </div>
+  </header>
+
+  <div class="card">
+    <h3>Información General</h3>
+    <div class="row">
+      <div><label>Negocio</label><input id="negocio"></div>
+      <div><label>Slogan</label><input id="slogan"></div>
+      <div><label>Teléfono</label><input id="telefono"></div>
+      <div><label>WhatsApp (con código país)</label><input id="whatsapp"></div>
+      <div><label>Dirección</label><input id="direccion"></div>
+      <div><label>Horario</label><input id="horario"></div>
+      <div><label>Instagram</label><input id="instagram"></div>
+    </div>
+    <label>Descripción</label>
+    <textarea id="descripcion"></textarea>
+  </div>
+
+  <div class="card">
+    <h3>Servicios</h3>
+    <div id="servList"></div>
+    <button class="btn ghost" onclick="addServ()">+ Añadir servicio</button>
+  </div>
+
+  <div class="card">
+    <h3>Reseñas</h3>
+    <div id="resList"></div>
+    <button class="btn ghost" onclick="addRes()">+ Añadir reseña</button>
+  </div>
+
+  <div class="card">
+    <h3>FAQ</h3>
+    <div id="faqList"></div>
+    <button class="btn ghost" onclick="addFaq()">+ Añadir pregunta</button>
+  </div>
+
+  <p class="foot-note">Los cambios se guardan en data.json (debes subirlos al repositorio).</p>
+</div>
+
+<div class="toast" id="toast">Guardado ✓</div>
+
+<script>
+let D = {};
+const $ = id => document.getElementById(id);
+function toast(msg='Guardado ✓'){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2200); }
+
+async function loadData(){
+  try{ D = await (await fetch('data.json')).json(); }catch(e){ toast('No se pudo cargar data.json'); }
+}
+
+function login(){
+  const u = $('u').value.trim();
+  const p = $('p').value.trim();
+  const cred = D.admin || {usuario:'admin',clave:'admin'};
+  if(u===cred.usuario && p===cred.clave){
+    sessionStorage.setItem('noir_auth','1');
+    showPanel();
+  } else { toast('Credenciales incorrectas'); }
+}
+function logout(){ sessionStorage.removeItem('noir_auth'); location.reload(); }
+
+function showPanel(){
+  $('loginBox').style.display='none';
+  $('panelBox').classList.add('show');
+  fill();
+}
+
+function fill(){
+  $('negocio').value = D.negocio||'';
+  $('slogan').value = D.slogan||'';
+  $('telefono').value = D.telefono||'';
+  $('whatsapp').value = D.whatsapp||'';
+  $('direccion').value = D.direccion||'';
+  $('horario').value = D.horario||'';
+  $('instagram').value = D.instagram||'';
+  $('descripcion').value = D.descripcion||'';
+  renderServ(); renderRes(); renderFaq();
+}
+
+function renderServ(){
+  const box = $('servList'); box.innerHTML='';
+  (D.servicios||[]).forEach((s,i)=>{
+    box.insertAdjacentHTML('beforeend', `
+      <div class="item">
+        <div class="row">
+          <div><label>Nombre</label><input data-k="servicios" data-i="${i}" data-f="nombre" value="${s.nombre||''}"></div>
+          <div><label>Precio</label><input data-k="servicios" data-i="${i}" data-f="precio" value="${s.precio||''}"></div>
+          <div><label>Icono</label><input data-k="servicios" data-i="${i}" data-f="icono" value="${s.icono||''}"></div>
+          <div><label>Imagen (ruta)</label><input data-k="servicios" data-i="${i}" data-f="imagen" value="${s.imagen||''}"></div>
+        </div>
+        <label>Descripción</label>
+        <textarea data-k="servicios" data-i="${i}" data-f="descripcion">${s.descripcion||''}</textarea>
+        <span class="remove" onclick="delServ(${i})">Eliminar</span>
+      </div>`);
+  });
+}
+function addServ(){ D.servicios=D.servicios||[]; D.servicios.push({nombre:'Nuevo servicio',descripcion:'',precio:'C$0',imagen:'img/hero.jpg',icono:'✂️'}); renderServ(); }
+function delServ(i){ D.servicios.splice(i,1); renderServ(); }
+
+function renderRes(){
+  const box=$('resList'); box.innerHTML='';
+  (D.resenas||[]).forEach((r,i)=>{
+    box.insertAdjacentHTML('beforeend', `
+      <div class="item">
+        <div class="row">
+          <div><label>Nombre</label><input data-k="resenas" data-i="${i}" data-f="nombre" value="${r.nombre||''}"></div>
+          <div><label>Estrellas (1-5)</label><input type="number" min="1" max="5" data-k="resenas" data-i="${i}" data-f="estrellas" value="${r.estrellas||5}"></div>
+        </div>
+        <label>Texto</label>
+        <textarea data-k="resenas" data-i="${i}" data-f="texto">${r.texto||''}</textarea>
+        <span class="remove" onclick="delRes(${i})">Eliminar</span>
+      </div>`);
+  });
+}
+function addRes(){ D.resenas=D.resenas||[]; D.resenas.push({nombre:'Cliente',texto:'',estrellas:5}); renderRes(); }
+function delRes(i){ D.resenas.splice(i,1); renderRes(); }
+
+function renderFaq(){
+  const box=$('faqList'); box.innerHTML='';
+  (D.faq||[]).forEach((f,i)=>{
+    box.insertAdjacentHTML('beforeend', `
+      <div class="item">
+        <label>Pregunta</label>
+        <input data-k="faq" data-i="${i}" data-f="p" value="${f.p||''}">
+        <label>Respuesta</label>
+        <textarea data-k="faq" data-i="${i}" data-f="r">${f.r||''}</textarea>
+        <span class="remove" onclick="delFaq(${i})">Eliminar</span>
+      </div>`);
+  });
+}
+function addFaq(){ D.faq=D.faq||[]; D.faq.push({p:'Nueva pregunta',r:''}); renderFaq(); }
+function delFaq(i){ D.faq.splice(i,1); renderFaq(); }
+
+function save(){
+  D.negocio=$('negocio').value; D.slogan=$('slogan').value;
+  D.telefono=$('telefono').value; D.whatsapp=$('whatsapp').value;
+  D.direccion=$('direccion').value; D.horario=$('horario').value;
+  D.instagram=$('instagram').value; D.descripcion=$('descripcion').value;
+  document.querySelectorAll('[data-k]').forEach(el=>{
+    const k=el.dataset.k, i=el.dataset.i, f=el.dataset.f;
+    if(D[k] && D[k][i]) D[k][i][f] = el.type==='number'? parseInt(el.value)||0 : el.value;
+  });
+  const blob = new Blob([JSON.stringify(D,null,2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'data.json';
+  a.click();
+  toast('data.json descargado ✓');
+}
+
+(async()=>{
+  await loadData();
+  if(sessionStorage.getItem('noir_auth')==='1') showPanel();
+})();
+</script>
+</body>
+</html>

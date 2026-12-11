@@ -1,0 +1,29 @@
+{
+  "negocio": "Barbería Noir",
+  "slogan": "Estilo & Precisión",
+  "descripcion": "Barbería de lujo en Managua. Cortes de autor, afeitado clásico con navaja y rituales de cuidado premium en un ambiente exclusivo.",
+  "telefono": "50588881234",
+  "whatsapp": "50588881234",
+  "direccion": "Plaza Boulevard, Managua, Nicaragua",
+  "horario": "Lun - Sáb: 9:00 AM - 8:00 PM",
+  "instagram": "@barberianoir",
+  "paleta": { "primario": "#c9a227", "secundario": "#e8c547", "fondo": "#0a0a0a", "tarjeta": "#141414", "texto": "#eaeaea", "muted": "#8a8a8a" },
+  "hero": { "imagen": "img/hero.jpg", "titulo": "BARBERÍA", "titulo2": "NOIR", "subtitulo": "Estilo & Precisión" },
+  "servicios": [
+    { "nombre": "Corte Signature", "descripcion": "Corte personalizado con asesoría de imagen, lavado y peinado final.", "precio": "C$450", "imagen": "img/corte.jpg", "icono": "✂️" },
+    { "nombre": "Afeitado Clásico", "descripcion": "Ritual completo con navaja, toallas calientes y bálsamo premium.", "precio": "C$350", "imagen": "img/barba.jpg", "icono": "🪒" },
+    { "nombre": "Corte + Barba", "descripcion": "Combo completo: corte de autor más perfilado y cuidado de barba.", "precio": "C$700", "imagen": "img/productos.jpg", "icono": "👑" }
+  ],
+  "galeria": [ "img/hero.jpg", "img/corte.jpg", "img/barba.jpg", "img/productos.jpg" ],
+  "resenas": [
+    { "nombre": "Carlos M.", "texto": "El mejor corte que me han hecho en Managua. Ambiente de lujo y atención de primera.", "estrellas": 5 },
+    { "nombre": "Andrés R.", "texto": "El afeitado con navaja es una experiencia única. Súper recomendado.", "estrellas": 5 },
+    { "nombre": "Luis F.", "texto": "Puntualidad, estilo y calidad. Mi barbería de cabecera.", "estrellas": 5 }
+  ],
+  "faq": [
+    { "p": "¿Necesito reservar cita?", "r": "Sí, recomendamos reservar por WhatsApp para garantizar tu horario." },
+    { "p": "¿Aceptan tarjeta?", "r": "Aceptamos efectivo, tarjeta y transferencia bancaria." },
+    { "p": "¿Atienden niños?", "r": "Sí, tenemos servicio de corte para niños con paciencia y estilo." }
+  ],
+  "admin": { "usuario": "admin", "clave": "noir2024" }
+}
